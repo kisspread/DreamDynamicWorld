@@ -208,7 +208,7 @@ bool UDreamWaterBodyComponent::Covers(FVector Position) const
 
 float UDreamWaterBodyComponent::GetDepthBelowSurface(FVector Position) const
 {
-	if (!Covers(Position) || Position.Z < GetBottomHeight())
+	if (!Covers(Position) || Position.Z < GetBottomHeightAt(Position))
 	{
 		return 0.0f;
 	}

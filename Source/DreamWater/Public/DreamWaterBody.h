@@ -193,7 +193,7 @@ public:
 
 	/** The surface's height now, world cm. */
 	UFUNCTION(BlueprintPure, Category = "Dream Water")
-	float GetSurfaceHeight() const { return BaseHeight + State.LevelOffset; }
+	virtual float GetSurfaceHeight() const { return BaseHeight + State.LevelOffset; }
 
 	/** The usual surface's height, world cm (the component's, when it was placed). */
 	UFUNCTION(BlueprintPure, Category = "Dream Water")
@@ -202,6 +202,9 @@ public:
 	/** The bottom's height, world cm. */
 	UFUNCTION(BlueprintPure, Category = "Dream Water")
 	float GetBottomHeight() const { return BaseHeight - Depth; }
+
+	/** Spatial bed query for non-uniform bodies. Basins retain their usual flat bottom. */
+	virtual float GetBottomHeightAt(FVector Position) const { return GetBottomHeight(); }
 
 	/** 0 clear .. 1 as muddy as it gets. */
 	UFUNCTION(BlueprintPure, Category = "Dream Water")
@@ -219,7 +222,7 @@ public:
 
 	/** A point lies within the water's area (any height). */
 	UFUNCTION(BlueprintPure, Category = "Dream Water")
-	bool Covers(FVector Position) const;
+	virtual bool Covers(FVector Position) const;
 
 	/** How deep a point is under the surface, cm (> 0 under it, between the surface and the bottom, in its area; else 0). */
 	UFUNCTION(BlueprintPure, Category = "Dream Water")
