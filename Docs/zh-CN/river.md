@@ -1,14 +1,6 @@
-# Dream Water 河流放置
+# DreamWater 河道组件
 
-UE 5.8。运行时类是 DreamWater 模块的 `ADreamRiver`，自定义模式位于 DreamWorldEditor。启用 DreamDynamicWorld 和它声明的 ProceduralMeshComponent 插件即可使用。无需 House Bays、Watery、Node 或网络。该版本的目标和验收范围见 [GOAL.md](../../GOAL.md)。
-
-## 在地图上画河
-
-1. 打开带地面和光照的关卡。地面需要阻挡 Visibility 射线。进入编辑器的模式菜单，选择 **Dream Water**。
-2. 在面板输入宽度、深度、流量和首点偏移。宽度与深度单位为厘米，流量单位为立方米每秒。默认河宽 700 cm，深 65 cm，流量 2.7 m³/s。
-3. 从上游向下游点击至少两个点。首点地面高度加偏移决定整段的水位。青色表示已有点，金色表示下一个候选点。两侧线标出宽度，箭头指向下游。
-4. Backspace 退一个点，Esc 取消草稿，Enter 或 **Finish** 放置整条河。一次 Ctrl+Z 撤销放置。保存时保留样条、参数、材质和障碍物引用，运行时网格通过这些输入重建。
-5. 选中一条河，在同一关卡中 Ctrl 多选穿过水面的静态网格，点 **Add selected obstacles**。移动石块后观察流向和尾迹。障碍物列表也可在 Details 中修改。用 **Read width, depth and flow** 读取参数，调整后点击 **Apply width, depth and flow**。细调可编辑样条，保留统一高度和单位缩放。
+UE 5.8。DreamWater 模块的 `ADreamRiver` 保留河道数据、渲染和查询。独立编辑模式已移除，放置工作流将来与地形工具一起设计。原有关卡中的 Actor 可继续使用。
 
 ## 数据与查询
 
@@ -25,6 +17,6 @@ UE 5.8。运行时类是 DreamWater 模块的 `ADreamRiver`，自定义模式位
 
 ## 验证
 
-在空闲测试编辑器的 Session Frontend 中运行 `DreamWater.`、`DreamWorld.Water.EditorMode`、`DDW.Interface.Water`。河道参考测试对照原版 13 个位置的 65 个量，绝对误差容限为 1e-5。另测守恒和完整堵塞。模式测试会在当前地图创建测试河道并撤销，使用没有待重做操作的测试地图。
+在 Session Frontend 中运行 `DreamWater.` 和 `DDW.Interface.Water`。河道测试与 WateryJS 的 65 个参考量对照，另测流量守恒和整段堵塞。
 
 实机回归时，在河里放一个独立静态网格，将其移动到有水的另一位置。确认旧点重新可查询、新点被排除、泡沫尾迹随位置变化。保存重开后检查河流和水体查询，再比较同机位连续画面。
