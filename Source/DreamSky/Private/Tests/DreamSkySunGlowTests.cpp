@@ -16,6 +16,7 @@
 #include "Engine/Texture2D.h"
 #include "Engine/VolumeTexture.h"
 #include "Engine/World.h"
+#include "GlobalRenderResources.h"
 #include "GlobalShader.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"

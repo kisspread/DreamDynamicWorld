@@ -6,6 +6,7 @@
 #include "DreamSkySubsystem.h"
 #include "DreamSkyTypes.h"
 #include "DreamWorldSubsystem.h"
+#include "HAL/IConsoleManager.h"
 
 FVector DreamSky::SunSplit::Turn(const FVector& Direction, const FVector& From, const FVector& To)
 {
