@@ -4,7 +4,7 @@ description: Water bodies whose level and turbidity follow the rain, caustics an
 ---
 
 Water the weather fills (module `DreamWater`): ponds, lakes, rivers whose level rises with the rain and falls back after,
-turning muddy and clearing again. It does not draw water: put a **Dream Water Body** (`UDreamWaterBodyComponent`) on
+turning muddy and clearing again. For a surface you already render, put a **Dream Water Body** (`UDreamWaterBodyComponent`) on
 any water -- a pond's mesh, a lake, a body of the engine's Water plugin -- at its usual surface:
 
 - the component's height is the **usual level**; *Extent* the water's area round it (in its yaw), *Depth* how far down
@@ -106,3 +106,36 @@ in your project (a Blueprint or a small component next to the Dream Water Body):
   frame (the level moves over minutes of game time; `OnBandChanged` or a change of a few cm is a good moment);
 - the turbidity is the water material's to show: feed `GetTurbidity()` (or `DDW_Water.y` where the view is) into its
   absorption or scattering colour.
+
+## Spline rivers
+
+`ADreamRiver` draws one level, constant-width reach. Its first control point is upstream.
+Call `SetCourse` with world points in centimetres. Use `RebuildRiver` after a batch of changes.
+The actor uses the Procedural Mesh Component plugin and the shipped `/DreamDynamicWorld/Water/M_DreamRiver`
+material. To rebuild that material in the editor, run [BuildMaterial.py](../Tools/River/BuildMaterial.py)
+with the Unreal Python plugin. This updates the asset in the plugin.
+
+`SampleRiver` reports flow in cm/s, local depth in cm and a wake weight at a horizontal position.
+Use the world interface's `SampleWater` for immersion relative to the mean water level. The small waves
+on the material do not affect queries. Ordinary basins retain their flat bottom.
+
+### Sampling the models in C++
+
+The models below use metres and seconds. Convert Unreal world coordinates before sampling.
+They do not require a sample map or an editor mode.
+
+- **Flow.** Pass a uniform bed grid and obstacle contours to `FDreamRiverFlow::Bake`.
+  A completely blocked section stops transport throughout the reach. This is a steady model.
+- **Foam.** Keep one `FDreamWhitewater` per reach. Pass the baked field and a row-major grid of
+  production rates to `Advance` each frame. Read `Coverage()` before the next update.
+  Call `Reset` after a discontinuous time jump.
+- **Spillway.** Cache `FDreamWaterfall::LipAt` across the lip. Evaluate `Impact` once per column
+  and frame, then use its arrival age with `Sheet` to sample the falling water.
+- **Ocean.** Keep one `FDreamOcean` per sea, call `Update` once at each absolute time, then sample
+  `Height` for both geometry and floating objects. Finish all readers before the next update.
+- **Ice.** `FDreamIceEdge::Evaluate` returns a seekable animation response. Unreached thresholds
+  have infinite event times. This model is for animation only.
+
+The river, spillway, wave spectrum and ice response adapt [WateryJS revision 3218d93](https://github.com/maxliebscher/WateryJS/tree/3218d93)
+under its [MIT license](../ThirdParty/WateryJS/LICENSE). Tests under `DreamWater.` cover reference
+samples, flow conservation, blocked sections, foam transport, deterministic playback and continuity.
