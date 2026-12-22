@@ -894,8 +894,6 @@ bool FDreamSkyParametersTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-#endif // WITH_DEV_AUTOMATION_TESTS
-
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDreamSkyCloudShaderArraysTest, "DreamSky.Clouds.ShaderArrays", DreamSky::Tests::Flags)
 bool FDreamSkyCloudShaderArraysTest::RunTest(const FString& Parameters)
 {
@@ -1064,3 +1062,5 @@ bool FDreamSkyCloudToStyleTest::RunTest(const FString& Parameters)
 	}
 	return true;
 }
+
+#endif // WITH_DEV_AUTOMATION_TESTS
