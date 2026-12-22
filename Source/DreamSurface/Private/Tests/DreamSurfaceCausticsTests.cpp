@@ -56,9 +56,9 @@ bool FDreamSurfaceCausticsLensTest::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDreamSurfaceCausticsPickTest, "DreamSurface.Caustics.Pick", DreamSurface::CausticsTests::Flags)
 bool FDreamSurfaceCausticsPickTest::RunTest(const FString& Parameters)
 {
-	TestNotNull(TEXT("the normal proxy's material is built (DShader/Surface/M_DreamCausticNormal.dss)"),
+	TestNotNull(TEXT("the normal proxy's material is built (DreamSource/Shader/Surface/M_DreamCausticNormal.dss)"),
 		LoadObject<UMaterialInterface>(nullptr, TEXT("/DreamDynamicWorld/Surface/M_DreamCausticNormal.M_DreamCausticNormal")));
-	TestNotNull(TEXT("the decal's material is built (DShader/Surface/M_DreamGlassCaustics.dss)"),
+	TestNotNull(TEXT("the decal's material is built (DreamSource/Shader/Surface/M_DreamGlassCaustics.dss)"),
 		LoadObject<UMaterialInterface>(nullptr, TEXT("/DreamDynamicWorld/Surface/M_DreamGlassCaustics.M_DreamGlassCaustics")));
 
 	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);

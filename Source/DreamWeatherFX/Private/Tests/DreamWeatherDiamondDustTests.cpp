@@ -63,8 +63,8 @@ bool FDreamWeatherDiamondDustEffectTest::RunTest(const FString& Parameters)
 {
 	using namespace DreamWeatherFX::DiamondDustTests;
 	const UDreamWeatherFXSettings* S = UDreamWeatherFXSettings::Get();
-	TestNotNull(TEXT("the effect is built (DFX/Effects/NS_DreamDiamondDust.dfs)"), Cast<UNiagaraSystem>(S->DiamondDust.TryLoad()));
-	TestNotNull(TEXT("its material is built (DShader/Weather/M_DreamDiamondDust.dss)"),
+	TestNotNull(TEXT("the effect is built (DreamSource/FX/Effects/NS_DreamDiamondDust.dfs)"), Cast<UNiagaraSystem>(S->DiamondDust.TryLoad()));
+	TestNotNull(TEXT("its material is built (DreamSource/Shader/Weather/M_DreamDiamondDust.dss)"),
 		LoadObject<UMaterialInterface>(nullptr, TEXT("/DreamDynamicWorld/Weather/M_DreamDiamondDust.M_DreamDiamondDust")));
 
 	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
