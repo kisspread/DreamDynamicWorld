@@ -25,6 +25,7 @@ public class DreamWater : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
+			"ProceduralMeshComponent", "RenderCore", "RHI",
 			"Json",
 			"JsonUtilities",
 		});

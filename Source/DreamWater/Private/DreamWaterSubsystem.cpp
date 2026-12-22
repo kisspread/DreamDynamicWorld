@@ -51,7 +51,7 @@ void UDreamWaterSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 			}
 			Out.SurfaceHeight = Body->GetSurfaceHeight();
 			Out.Depth = Body->GetDepthBelowSurface(Position);
-			Out.BottomHeight = Body->GetBottomHeight();
+			Out.BottomHeight = Body->GetBottomHeightAt(Position);
 			Out.Turbidity = Body->GetTurbidity();
 			Out.LevelOffset = Body->GetLevelOffset();
 			return true;
